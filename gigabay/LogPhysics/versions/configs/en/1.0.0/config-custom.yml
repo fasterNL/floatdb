@@ -1,0 +1,15 @@
+#####----------------- config-custom.yml -----------------#####
+#
+#  Imported trees (trees/schematics/custom/): /lph tree import adds their entries here
+#  The format is the same as in config-default.yml. With tree CUSTOM any log of the schematic starts the fall
+#  tree CUSTOM:<name> creates a named kind of custom trees: <name> is its type in commands and the API
+#
+#####-----------------------------------------------------#####
+
+# Current and initial versions of the file for /lph update to work correctly, do not change
+config_version: "1.0.0:1.0.0"
+
+# my_tree:
+#   tree: CUSTOM
+#   rotting_time: TIME:120
+#   freeze_speed: 1.0

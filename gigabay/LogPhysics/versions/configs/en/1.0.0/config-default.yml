@@ -1,0 +1,27 @@
+#####----------------- config-default.yml -----------------#####
+#
+#  All vanilla tree schematics (trees/schematics/vanilla/) registered for physics. A schematic without an entry is not loaded
+#  On the first start the default trees of the plugin up to the server version get their entries here
+#  After a server update, /lph update config-default.yml all adds the default trees of newer game versions
+#  /lph tree import and /lph tree generate add base entries here
+#
+#  An entry "<type>_grown", for example "acacia_grown", needs no schematic file: it applies to branches
+#  that fall from tree_map trees which match no schematic
+#
+#####------------------------------------------------------#####
+
+# Current and initial versions of the file for /lph update to work correctly, do not change
+config_version: "1.0.0:1.0.0"
+
+# small_oak:
+#   # Tree type, required. It must match the type folder of the schematic
+#   #   OAK, SPRUCE, BIRCH, JUNGLE, ACACIA, DARK_OAK, MANGROVE, CHERRY, PALE_OAK, POPLAR, CRIMSON, WARPED, CUSTOM, CUSTOM:<name>
+#   tree: OAK
+#
+#   # When a fallen tree is removed, with items by rotting_drop from config.yml. Format: <mode>
+#   #   RESTART - after a server restart
+#   #   TIME:<seconds> - the set time after it fell
+#   rotting_time: TIME:120
+#
+#   # Multiplier of the stop speed below which the tree counts as stopped and freezes after freeze_time. Range: 0-100
+#   freeze_speed: 1.0

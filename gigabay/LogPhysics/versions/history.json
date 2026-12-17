@@ -1,0 +1,8 @@
+{
+  "plugin": "LogPhysics",
+  "versions": [
+    { "version": "1.0.0", "minecraft": { "min": "1.21", "max": null } }
+  ],
+  "new": [],
+  "outdated": []
+}
