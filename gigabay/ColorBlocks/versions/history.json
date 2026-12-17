@@ -1,0 +1,8 @@
+{
+  "plugin": "ColorBlocks",
+  "versions": [
+    { "version": "1.0.0", "minecraft": { "min": "1.20.4", "max": null }, "configs": ["config.yml", "items.yml", "recipes.yml"] }
+  ],
+  "new": [],
+  "outdated": []
+}

@@ -1,0 +1,106 @@
+#####----------------- items.yml -----------------#####
+#
+#  /cb item menu --edit позволяет изменять настройки предметов прямо в игре
+#
+#  <name>: имя предмета, начало раздела предмета:
+#    type: способ покраски:
+#      stick - красит
+#      erase - стирает краску
+#      fill - заливает область одного цвета вокруг кликнутого пикселя в пределах грани
+#    material: материал предмета, например STICK
+#    name: имя предмета, по умолчанию id
+#    lore: описание предмета. Новая строка - через \n или списком:
+#      - ""
+#      - ""
+#    cmd: номер custom model data. Обязателен для предмета с моделью. Доступный диапазон: 1-9999
+#    model: модель из plugins/ColorBlocks/resourcepacks/Resource. Текстуры с суффиксом _color принимают цвет предмета:
+#      <name>.bbmodel - модель Blockbench
+#      <name>_color.png - плоский слой поверх ванильной палки или поверх <name>.png, если он есть
+#    hex_texture: показывает ли модель цвет предмета. До 1.21.4 - ближайший из 16 цветов красителей
+#    color_copy: копирует ли предмет цвет окрашенного пикселя по Shift+RMB
+#    radius: ширина мазка: radius + 1 пикселей, 0 - 1 пиксель. Доступный диапазон: 0-12. Заливка его не использует
+#    shape: circle, square или spray (35% пикселей круга). Заливка его не использует
+#      spray:<N> - пиксель с шансом N% становится прозрачнее к краю кисти, у края - до N%. Доступный диапазон: 0-100. Не для ластика
+#    color: "#RRGGBB" или random. Краситель в крафте или пипетка дают предмету свой цвет
+#    effect: частицы мазка. Формат: "<pixel|item>:<x>,<y>,<z>" или none
+#      pixel - у окрашенного пикселя
+#      item - у предмета в руке
+#      <x>,<y>,<z> - сдвиг в блоках
+#    sound: звук при мазке, например "block.wool.place"
+#
+#####---------------------------------------------#####
+
+# Палка с кончиком цвета предмета. Красит пятно шириной 2 пикселя и копирует цвет по Shift+RMB
+brush:
+  type: stick
+  material: STICK
+  name: "Brush"
+  cmd: 1
+  model: brush
+  hex_texture: true
+  color_copy: true
+  radius: 1
+  color: "#FFFFFF"
+  effect: pixel:0,0,0
+  sound: ""
+
+# Красит один пиксель
+fine_brush:
+  type: stick
+  material: STICK
+  name: "Fine Brush"
+  cmd: 1
+  model: brush
+  hex_texture: true
+  radius: 0
+  color: "#FFFFFF"
+  effect: pixel:0,0,0
+  sound: ""
+
+# Красит пятно шириной 5 пикселей
+wide_brush:
+  type: stick
+  material: STICK
+  name: "Wide Brush"
+  cmd: 1
+  model: brush
+  hex_texture: true
+  radius: 4
+  color: "#FFFFFF"
+  effect: pixel:0,0,0
+  sound: ""
+
+# Красит 35% пикселей круга шириной 5 пикселей
+spray_can:
+  type: stick
+  material: STICK
+  name: "Spray Can"
+  cmd: 2
+  model: spray_can
+  hex_texture: true
+  radius: 4
+  shape: spray:40
+  color: "#FFFFFF"
+  effect: item:0.4,0.2,-0.2
+  sound: ""
+
+# Заливает область одного цвета вокруг кликнутого пикселя
+bucket:
+  type: fill
+  material: HEART_OF_THE_SEA
+  name: "Paint Bucket"
+  color: "#FFFFFF"
+  effect: pixel:0,0,0
+  sound: "item.bucket.empty"
+
+# Стирает краску пятном шириной 3 пикселя
+eraser:
+  type: erase
+  material: FEATHER
+  name: "Eraser"
+  radius: 2
+  effect: none
+  sound: ""
+
+# Служебная версия файла, не изменяйте
+config_version: "1.0.0:1.0.0"
