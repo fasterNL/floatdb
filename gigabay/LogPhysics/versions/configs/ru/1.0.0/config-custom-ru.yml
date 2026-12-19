@@ -1,0 +1,18 @@
+#####----------------- config-custom.yml -----------------#####
+#
+#  Настройки импортированных деревьев из trees/schematics/custom/. Записи добавляет /lph tree import
+#  Формат тот же, что в config-default.yml
+#
+#  Значения tree для своих деревьев:
+#    CUSTOM - дерево из любых бревен
+#    CUSTOM:<name> - то же, но со своим типом <name> для команд и API
+#
+#####-----------------------------------------------------#####
+
+# Версия файла для /lph update, не изменяйте
+config_version: "1.0.0:1.0.0"
+
+# my_tree:
+#   tree: CUSTOM
+#   rotting_time: TIME:120
+#   freeze_speed: 1.0

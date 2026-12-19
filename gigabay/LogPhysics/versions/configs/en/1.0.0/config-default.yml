@@ -1,0 +1,26 @@
+#####----------------- config-default.yml -----------------#####
+#
+#  Settings of the vanilla trees from trees/schematics/vanilla/. A schematic without an entry is not loaded
+#
+#  Entries are added on the first start and by /lph tree generate
+#  After a server update, /lph update config-default.yml all adds the trees of newer game versions
+#
+#  An entry <type>_grown, for example acacia_grown, applies to trees from tree_map that have no schematic
+#
+#####------------------------------------------------------#####
+
+# Version of the file for /lph update, do not change
+config_version: "1.0.0:1.0.0"
+
+# small_oak:
+#   # Tree type, required. The schematic must have at least one log of this type
+#   #   OAK, SPRUCE, BIRCH, JUNGLE, ACACIA, DARK_OAK, MANGROVE, CHERRY, PALE_OAK, POPLAR, CRIMSON, WARPED, CUSTOM, CUSTOM:<name>
+#   tree: OAK
+#
+#   # When a fallen tree disappears. Format: <mode>. Default: RESTART
+#   #   RESTART - after a server restart
+#   #   TIME:<seconds> - this many seconds after the fall
+#   rotting_time: TIME:120
+#
+#   # Multiplier of the speed below which a tree counts as stopped. Range: 0-100. Default: 1.0
+#   freeze_speed: 1.0

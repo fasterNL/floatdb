@@ -1,0 +1,215 @@
+#####----------------- config.yml -----------------#####
+#
+#  Discord - https://discord.gg/m2eq8BkCXM (и да, он полностью поддерживает русский язык)
+#
+#  Commands:
+#    /lph tree spawn <schematic|list> [flags] - creates a tree
+#      -l, --look [<x>,<y>,<z>] - at the point you look at, the coordinates are added to it
+#      -c, --coords <x>,<y>,<z> - at the given coordinates
+#      -b, --break [<x>,<y>,<z>[:<N>]] - broken, falls in this direction at <N> blocks/s (up to 20)
+#      -n, --no-physics - frozen
+#      -s, --show-collision - with visible collision
+#    /lph tree clear <look|all|type|schematic> - removes fallen trees
+#    /lph tree import <schematic> <type>/custom:<type> - adds a WorldEdit schematic as a vanilla or custom tree
+#    /lph tree generate - creates the schematics of vanilla trees anew
+#    /lph tree flag [--no-physics] [--show-collision] - flags for all new trees
+#    /lph reload [all|config|trees|collisions] - reloads the settings
+#    /lph update check - checks for a new version
+#    /lph update <config> [action] - updates the config. Without <action> resets it, the command has to be repeated
+#      all - adds new / removes old keys, updates descriptions and values. Your values stay
+#      new / outdated <key> description|value - the same for one key
+#      language ru|en - switches the language of the descriptions
+#    /lph info - shows plugin statistics
+#    /lph pack [on|off] - shows or hides the cracks on logs, only for you
+#
+#  Permissions:
+#    logphysics.* - every permission except logphysics.damage.exempt
+#    logphysics.command.<name> - commands: tree.spawn, tree.clear, tree.import, tree.generate, flag, reload, update, info, pack. Operators by default, pack - everyone
+#    logphysics.command.tree.spawn.flag.<flag> - flags of /lph tree spawn: look, coords, break, nophysics, showcollision. Operators by default
+#    logphysics.interact.fell - felling trees. Everyone by default
+#    logphysics.interact.break - breaking fallen trees. Everyone by default
+#    logphysics.damage.exempt - no damage from falling trees. Granted manually only
+#
+#  Terminology:
+#    Fallen tree - a felled tree. It is made of displays (BlockDisplay entities), not of blocks
+#    Support - the trunk log where the chopping of a tree started
+#    Schematic - a .schem file with the shape of a tree in trees/schematics/, the plugin recognizes trees by it. The settings of schematics are in trees/configs/
+#
+#  The distance at which players see displays is set by the server: entity-tracking-range.display in spigot.yml
+#
+#  For help, suggestions or feature requests, reach out on Discord - I appreciate any of your activity :3
+#
+#####----------------------------------------------#####
+
+# Where a felled tree falls. Format: "<side>:<blocked>"
+#   <side>:
+#     away - away from the player
+#     toward - toward the player
+#   <blocked>: true/false - whether the tree falls to the nearest free side when blocks obstruct the chosen one. A side is free if the tree can tilt to it by 15°
+fall_direction: "away:true"
+
+# Chopping the support in stages: each hit knocks out a part of the log. Format: "<on>:<to_fell>:<durability>:<hold>"
+#   <on>: true/false - with false, the support breaks at once
+#   <to_fell>: <from>-<to> - the hit from which the tree can fall (50% chance) and the hit at which it always falls. Maximum: 16
+#   <durability>: true/false - whether each hit spends durability instead of tool_damage
+#   <hold>: true/false - whether a log of a fallen tree is broken by holding LMB, like an ordinary block. Needs the resource pack
+
+# The tree falls to the side where more is knocked out, <side> of fall_direction does not apply
+chop_stages: "true:4-7:true:true"
+
+# Seconds after the last hit before an unfinished log is restored. Range: 0-86400, 0 disables restoring
+# When the chunk unloads, the config is reloaded or the server stops, the log is restored at once
+chop_restore: 120
+
+# Cubes a log is split into by chopping
+
+# The inside of a log is set by the stage_N groups in collisions/block.bbmodel: stage_1 - the layer under the bark, stage_2 - deeper, and so on
+# The textures oak_log, oak_log_top, stripped_oak_log, stripped_oak_log_top and oak_planks are replaced with the wood of the tree
+voxel_break:
+  # Whether the knocked out cubes fly off
+  spread: true
+
+  # Size of a cube in texture pixels. Below 1.21.4 and with resource_pack none it is always 4
+  #   2 - a hit knocks out 32 cubes of 512
+  #   4 - a hit knocks out 4 cubes of 64
+
+  # Below 1.21.4 or with resource_pack none the plugin cannot merge all cubes into 1 display, and 1 block takes all 64 separate displays
+  cube: 2
+
+  # How many specks fly out at each hit. Range: 0-32
+  dust: 4
+
+  # How fallen cubes disappear. Format: "<type>:<particle>:<seconds>"
+  #   <type>:
+  #     collapse - shrink to a point
+  #     sink - go under the ground
+  #   <particle>: Minecraft particle of the disappearance, for example poof. none - without a particle
+  #   <seconds>: 0-60 - how many seconds the cubes lie on the ground
+  effect: "collapse:none:3"
+
+  # Maximum number of cubes and specks at once, extra ones do not fly out. Range: 0-2000
+  max: 300
+
+# Resource pack with the models of the cubes. On 1.21.4+ it also keeps the biome color of leaves on fallen trees. Format: <type>
+#   none - no resource pack
+#   build - the plugin builds and uses resourcepacks/LogPack.zip
+#   distribution - the plugin builds the resource pack and serves it to players. Needs an open port: <server_port> + 2
+resource_pack: build
+
+# How a fallen tree breaks. Format: "<mode>:[<fallen>]"
+#   <mode>:
+#     fall - the trunk breaks by itself when it hits the ground
+#     hit - the player breaks the trunk
+#   <fallen>: which logs are chopped in stages in hit mode
+#     none - no logs, every block breaks at once
+#     halves - the halves of a split support
+#     all - all logs
+
+# Leaves and other blocks are broken by the player in both modes
+break_fallen_tree: "hit:none"
+
+# What the tool loses durability for. Format: "<mode>:[<extra>]"
+#   <mode>:
+#     break - for every broken block of a fallen tree. By hand - half a heart per block, except leaves
+#     fell - once per felled tree
+#     logs - at once for all logs of the felled tree
+#   <extra>: 0-100 - added to every loss, in break also to the damage of a hand. Default: 0
+tool_damage: "break:0"
+
+# Whether the blocks of a tree grown from a sapling are remembered. Such a tree falls with exactly its own blocks, even if it has merged with a neighboring one
+# 100000 giant jungle trees - about 110MB of memory and 50MB on disk
+tree_map: true
+
+# What drops from a tree when its rotting_time from trees/configs/ runs out. Format: <mode>
+#   none - nothing
+#   logs - the items of its logs
+#   all - the items of all its blocks
+rotting_drop: none
+
+# Chance to lose each item from a fallen tree, in percent. Range: 0-100
+drop_loss: 0
+
+# Whether players can walk on a tree that has stopped. Not on a moving one: it would cause lag
+player_collision: true
+
+# How players pass through leaves. Paper only. Format: "<passage>[:<slowdown>][:<feet>]"
+#   <passage>:
+#     none - leaves are solid
+#     1-8 - this many layers deep
+#     all - through all leaves
+#   <slowdown>: 0-100 - slowdown in percent for every layer. Default: 0
+#   <feet>: true/false - whether the player passes through the leaves under the feet. Default: false
+leaf_passage: "3:10"
+
+# Sound of the start of the fall. Format: "<sound> <volume> <pitch>". "none" disables the sound
+#   <sound>: a Minecraft sound, for example block.wood.break
+#   <volume>: 0-10 - volume
+#   <pitch>: 0.5-2 - pitch
+tree_fall_sound: "block.wood.break 1.0 0.5"
+
+# Sound of the hit on the ground. The format is the same as for tree_fall_sound
+# <volume> - the volume at 10 blocks/s or faster, slower is quieter
+tree_impact_sound: "entity.zombie.attack_wooden_door 1.0 0.5"
+
+# Sound of a player in leaves. The format is the same as for tree_fall_sound
+leaf_passage_sound: "block.azalea_leaves.step 0.8 1.0"
+
+# Whether dust rises when a tree hits the ground. The particles come from the block under it
+fall_dust: true
+
+# Damage a falling tree deals to entities, 2 points are one heart. Range: 0-1000
+# Full damage is from 10 blocks/s, under 2 blocks/s there is none. A helmet protects as from an anvil
+falling_tree_damage: 12.0
+
+# Speed in blocks/s an explosion gives to fallen trees at its center. Range: 0-20, 0 disables explosions for trees
+# An explosion also knocks cubes out of chopped logs, stumps and the split ends of fallen trees
+explosion_impulse: 8.0
+
+# Fallen trees in water. Format: "<buoyancy>:<drag>:<flow>"
+#   <buoyancy>: 0-2 - density of a tree relative to water: from 1 it sinks, 0 disables water for trees
+#   <drag>: 0-1 - share of the speed that water takes every tick
+#   <flow>: 0-10 - speed of the flow in blocks/s, 0 disables the flow
+water: "0.6:0.1:1.15"
+
+# Checks for new versions of the plugin every 5 minutes. No server data is sent
+# Reports in the console and to players with the permission logphysics.command.update
+update_check: true
+
+# Sends anonymous plugin statistics to bstats.org
+# The common switch for all plugins is plugins/bStats/config.yml
+bstats_data: true
+
+# Detail level of plugin logs in the console
+#   normal - startup, results, errors and a summary of tree errors once a minute
+#   debug - all details, tree errors at once
+log_data: normal
+
+# Whether fallen trees collide with each other. Trees created with false do not start colliding after it is turned on
+trees_collision: true
+
+# Maximum number of active trees. When the limit is reached, the oldest trees are frozen
+max_active_trees: 150
+
+# Maximum number of displays of fallen trees in loaded chunks. 0 - no limit
+# Over the limit the oldest frozen trees disappear, items drop by rotting_drop
+max_tree_displays: 10000
+
+# How many ticks after it stops a tree freezes. 0 disables automatic freezing
+freeze_time: 40
+
+# TPS below which all active trees are frozen. Format: "<tps>:[<ticks>]"
+#   <tps>: 0-20, 0 disables the check
+#   <ticks>: 20-1200 - how many ticks the average TPS is taken over. Default: 150
+min_tps_freeze: "10.0:150"
+
+# How many ticks the plugin remembers the blocks around the leaves of moving trees. Range: 0-200, 0 reads them anew every tick
+leaf_cell_cache: 20
+
+# Whether frozen fallen trees wake up when a block they lie on or lean against changes
+block_break_reaction: true
+
+# Whether placing blocks inside a fallen tree is forbidden. Leaves do not prevent placing
+block_place_reaction: true
+
+# Version of the file for /lph update, do not change
+config_version: "1.0.0:1.0.0"
