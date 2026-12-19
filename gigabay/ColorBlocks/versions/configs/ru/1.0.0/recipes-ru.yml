@@ -1,0 +1,56 @@
+#####----------------- recipes.yml -----------------#####
+#
+#  Крафты предметов. /cb item <item> craft [stage] правит их в игре
+#  stage_1 создает предмет, каждый следующий этап берет предмет прошлого
+#  Ключи 0-8 - клетки сетки 3x3 по рядам с левого верхнего угла. Специальные имена:
+#    brush - получившийся предмет прошлого этапа
+#    dye - любой краситель
+#
+#####-----------------------------------------------#####
+
+brush:
+  stage_1:
+    '1': WHITE_WOOL
+    '4': STICK
+  stage_2:
+    '4': brush
+    '5': dye
+fine_brush:
+  stage_1:
+    '1': FEATHER
+    '4': STICK
+  stage_2:
+    '4': brush
+    '5': dye
+wide_brush:
+  stage_1:
+    '0': WHITE_WOOL
+    '1': WHITE_WOOL
+    '2': WHITE_WOOL
+    '4': STICK
+  stage_2:
+    '4': brush
+    '5': dye
+spray_can:
+  stage_1:
+    '1': IRON_NUGGET
+    '4': IRON_INGOT
+  stage_2:
+    '4': brush
+    '5': dye
+bucket:
+  stage_1:
+    '1': WHITE_WOOL
+    '3': IRON_INGOT
+    '5': IRON_INGOT
+    '7': IRON_INGOT
+  stage_2:
+    '4': brush
+    '5': dye
+eraser:
+  stage_1:
+    '1': SLIME_BALL
+    '4': STICK
+
+# Версия файла для /cb update, не изменяйте
+config_version: "1.0.0:1.0.0"
